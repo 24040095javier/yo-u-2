@@ -1,0 +1,705 @@
+<!-- Solo se mantienen Instagram, Facebook y WhatsApp en la sección de redes sociales y en el JS -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Sitio Personal</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        padding: 40px;
+        max-width: 800px;
+        width: 100%;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        border-radius: 0 20px 0 100%;
+        opacity: 0.1;
+    }
+
+    h1 {
+        color: #2c3e50;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        font-weight: 300;
+    }
+
+    .subtitle {
+        color: #7f8c8d;
+        font-style: italic;
+        margin-bottom: 30px;
+        font-size: 1.1em;
+    }
+
+    .section {
+        margin-bottom: 40px;
+    }
+
+    .section h2 {
+        color: #34495e;
+        font-size: 1.8em;
+        margin-bottom: 15px;
+        font-weight: 400;
+    }
+
+    .about-text {
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        font-size: 1.1em;
+    }
+
+    .interests {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .interest-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.3s ease;
+    }
+
+    .interest-item:hover {
+        transform: translateY(-10px);
+    }
+
+    .interest-icon {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3em;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .interest-label {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 1.1em;
+    }
+
+    .social-section {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 30px;
+        margin-top: 40px;
+    }
+
+    .social-section h3 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+        font-size: 1.5em;
+    }
+
+    .social-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .social-link {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        background: white;
+        border-radius: 12px;
+        text-decoration: none;
+        color: #2c3e50;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .social-link:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .social-link.facebook { border-left: 4px solid #1877F2; }
+    .social-link.instagram { border-left: 4px solid #E4405F; }
+    .social-link.twitter { border-left: 4px solid #1DA1F2; }
+    .social-link.linkedin { border-left: 4px solid #0A66C2; }
+    .social-link.youtube { border-left: 4px solid #FF0000; }
+    .social-link.tiktok { border-left: 4px solid #000000; }
+    .social-link.whatsapp { border-left: 4px solid #25D366; }
+    .social-link.email { border-left: 4px solid #EA4335; }
+
+    .social-icon {
+        width: 30px;
+        height: 30px;
+        margin-right: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5em;
+    }
+
+    .contact-info {
+        background: #e9ecef;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 20px;
+        text-align: left;
+    }
+
+    .contact-info h4 {
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-size: 1.2em;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        color: #555;
+    }
+
+    .contact-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .contact-icon {
+        width: 20px;
+        margin-right: 10px;
+        font-size: 1.1em;
+    }
+
+    .edit-mode {
+        background: #fff3cd;
+        border: 2px solid #ffc107;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .edit-toggle {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 25px;
+        font-size: 1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin: 10px 5px;
+    }
+
+    .edit-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+
+    .save-btn {
+        background: linear-gradient(135deg, #007bff, #0056b3);
+    }
+
+    .save-btn:hover {
+        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    .editable {
+        position: relative;
+    }
+
+    .editable.editing {
+        background: #f8f9fa;
+        border: 2px dashed #007bff;
+        border-radius: 8px;
+        padding: 10px;
+        margin: 5px 0;
+    }
+
+    .editable input,
+    .editable textarea {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: inherit;
+        font-family: inherit;
+        background: white;
+    }
+
+    .editable textarea {
+        resize: vertical;
+        min-height: 60px;
+    }
+
+    .url-input {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 5px;
+    }
+
+    .url-input input {
+        flex: 1;
+    }
+
+    .url-input button {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.9em;
+    }
+
+    .url-input button:hover {
+        background: #218838;
+    }
+
+    .edit-hint {
+        font-size: 0.9em;
+        color: #6c757d;
+        font-style: italic;
+        margin-top: 5px;
+    }
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+        .container {
+            padding: 20px;
+        }
+        
+        h1 {
+            font-size: 2em;
+        }
+        
+        .interests {
+            gap: 20px;
+        }
+        
+        .interest-icon {
+            width: 60px;
+            height: 60px;
+            font-size: 2em;
+        }
+        
+        .social-links {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="editMode" class="edit-mode" style="display: none;">
+            <p><strong>Modo de edición activado</strong> - Haz clic en cualquier texto o enlace para editarlo</p>
+            <button onclick="toggleEditMode()" class="edit-toggle save-btn">Guardar cambios</button>
+            <button onclick="toggleEditMode(false)" class="edit-toggle" style="background: linear-gradient(135deg, #dc3545, #c82333);">Cancelar</button>
+        </div>
+        
+        <button onclick="toggleEditMode()" class="edit-toggle" id="editButton">Editar sitio</button>
+
+        <h1 class="editable" data-field="name">Tu Nombre</h1>
+        <p class="subtitle editable" data-field="subtitle">Tu frase inspiradora aquí</p>
+        
+        <div class="section">
+            <h2>Sobre mí</h2>
+            <p class="about-text editable" data-field="about">
+                Escribe aquí tu descripción personal. Comparte tus pasiones, intereses y lo que te hace único.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Lo que Amo hacer</h2>
+            <div class="interests">
+                <div class="interest-item">
+                    <div class="interest-icon">🌍</div>
+                    <span class="interest-label">Viajar</span>
+                </div>
+                <div class="interest-item">
+                    <div class="interest-icon">💪</div>
+                    <span class="interest-label">Ejercicio</span>
+                </div>
+                <div class="interest-item">
+                    <div class="interest-icon">🎯</div>
+                    <span class="interest-label">Metas</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-section">
+            <h3>Sígueme en mis redes sociales</h3>
+            <p style="color: #666; margin-bottom: 20px;">¡Conecta conmigo y mantente al día con mis aventuras!</p>
+            
+            <div class="social-links">
+                <a href="#" target="_blank" class="social-link facebook editable-link" data-platform="facebook">
+                    <div class="social-icon">📘</div>
+                    <span>Facebook</span>
+                </a>
+                <a href="#" target="_blank" class="social-link instagram editable-link" data-platform="instagram">
+                    <div class="social-icon">📷</div>
+                    <span>Instagram</span>
+                </a>
+                <a href="#" target="_blank" class="social-link twitter editable-link" data-platform="twitter">
+                    <div class="social-icon">🐦</div>
+                    <span>Twitter</span>
+                </a>
+                <a href="#" target="_blank" class="social-link linkedin editable-link" data-platform="linkedin">
+                    <div class="social-icon">💼</div>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="#" target="_blank" class="social-link youtube editable-link" data-platform="youtube">
+                    <div class="social-icon">🎥</div>
+                    <span>YouTube</span>
+                </a>
+                <a href="#" target="_blank" class="social-link tiktok editable-link" data-platform="tiktok">
+                    <div class="social-icon">🎵</div>
+                    <span>TikTok</span>
+                </a>
+                <a href="#" target="_blank" class="social-link whatsapp editable-link" data-platform="whatsapp">
+                    <div class="social-icon">💬</div>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="#" class="social-link email editable-link" data-platform="email">
+                    <div class="social-icon">📧</div>
+                    <span>Email</span>
+                </a>
+            </div>
+
+            <div class="contact-info">
+                <h4>Información de contacto</h4>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span class="editable" data-field="location">Tu ciudad, Estado, País</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <span class="editable" data-field="email">tu-email@ejemplo.com</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📱</span>
+                    <span class="editable" data-field="phone">+XX XXX XXX XXXX</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isEditMode = false;
+        let originalData = {};
+
+        // Datos por defecto
+        const defaultData = {
+            name: 'Tu Nombre',
+            subtitle: 'Tu frase inspiradora aquí',
+            about: 'Escribe aquí tu descripción personal. Comparte tus pasiones, intereses y lo que te hace único.',
+            location: 'Tu ciudad, Estado, País',
+            email: 'tu-email@ejemplo.com',
+            phone: '+XX XXX XXX XXXX',
+            socialLinks: {
+                facebook: '#',
+                instagram: '#',
+                twitter: '#',
+                linkedin: '#',
+                youtube: '#',
+                tiktok: '#',
+                whatsapp: '#',
+                email: '#'
+            }
+        };
+
+        // Cargar datos guardados o usar datos por defecto
+        function loadData() {
+            const savedData = JSON.parse(localStorage.getItem('personalWebsiteData') || 'null');
+            return savedData || defaultData;
+        }
+
+        // Guardar datos
+        function saveData(data) {
+            localStorage.setItem('personalWebsiteData', JSON.stringify(data));
+        }
+
+        // Inicializar la página con datos guardados
+        function initializePage() {
+            const data = loadData();
+            
+            // Cargar textos
+            Object.keys(data).forEach(key => {
+                if (key !== 'socialLinks') {
+                    const element = document.querySelector(`[data-field="${key}"]`);
+                    if (element) {
+                        element.textContent = data[key];
+                    }
+                }
+            });
+
+            // Cargar enlaces sociales
+            Object.keys(data.socialLinks).forEach(platform => {
+                const link = document.querySelector(`[data-platform="${platform}"]`);
+                if (link && data.socialLinks[platform] !== '#') {
+                    link.href = data.socialLinks[platform];
+                }
+            });
+        }
+
+        // Activar/desactivar modo de edición
+        function toggleEditMode(save = true) {
+            isEditMode = !isEditMode;
+            const editModeDiv = document.getElementById('editMode');
+            const editButton = document.getElementById('editButton');
+
+            if (isEditMode) {
+                // Guardar estado original
+                originalData = loadData();
+                
+                editModeDiv.style.display = 'block';
+                editButton.style.display = 'none';
+                
+                // Hacer elementos editables
+                makeElementsEditable();
+            } else {
+                editModeDiv.style.display = 'none';
+                editButton.style.display = 'inline-block';
+                
+                if (save) {
+                    // Guardar cambios
+                    saveChanges();
+                } else {
+                    // Restaurar datos originales
+                    restoreOriginalData();
+                }
+                
+                // Remover elementos de edición
+                removeEditingElements();
+            }
+        }
+
+        // Hacer elementos editables
+        function makeElementsEditable() {
+            // Textos editables
+            document.querySelectorAll('.editable').forEach(element => {
+                element.classList.add('editing');
+                element.addEventListener('click', makeTextEditable);
+            });
+
+            // Enlaces sociales editables
+            document.querySelectorAll('.editable-link').forEach(link => {
+                link.classList.add('editing');
+                link.addEventListener('click', makeLinkEditable);
+            });
+        }
+
+        // Hacer texto editable
+        function makeTextEditable(e) {
+            e.preventDefault();
+            const element = e.target;
+            if (element.querySelector('input, textarea')) return;
+
+            const currentText = element.textContent;
+            const field = element.dataset.field;
+            
+            let input;
+            if (field === 'about') {
+                input = document.createElement('textarea');
+                input.rows = 3;
+            } else {
+                input = document.createElement('input');
+                input.type = 'text';
+            }
+            
+            input.value = currentText;
+            input.className = 'edit-input';
+            
+            element.innerHTML = '';
+            element.appendChild(input);
+            
+            const hint = document.createElement('div');
+            hint.className = 'edit-hint';
+            hint.textContent = 'Presiona Enter para guardar, Esc para cancelar';
+            element.appendChild(hint);
+            
+            input.focus();
+            input.select();
+
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    element.textContent = input.value;
+                    element.removeChild(hint);
+                } else if (e.key === 'Escape') {
+                    element.textContent = currentText;
+                    element.removeChild(hint);
+                }
+            });
+
+            input.addEventListener('blur', function() {
+                if (element.contains(input)) {
+                    element.textContent = input.value;
+                    if (element.contains(hint)) {
+                        element.removeChild(hint);
+                    }
+                }
+            });
+        }
+
+        // Hacer enlace editable
+        function makeLinkEditable(e) {
+            e.preventDefault();
+            const link = e.target.closest('a');
+            if (link.querySelector('.url-input')) return;
+
+            const currentUrl = link.href;
+            const platform = link.dataset.platform;
+            
+            const urlDiv = document.createElement('div');
+            urlDiv.className = 'url-input';
+            
+            const input = document.createElement('input');
+            input.type = 'url';
+            input.value = currentUrl === window.location.href + '#' ? '' : currentUrl;
+            input.placeholder = `URL de tu ${platform}`;
+            
+            const saveBtn = document.createElement('button');
+            saveBtn.textContent = 'OK';
+            saveBtn.onclick = function() {
+                const newUrl = input.value.trim();
+                if (newUrl && newUrl !== '#') {
+                    link.href = newUrl;
+                } else {
+                    link.href = '#';
+                }
+                link.removeChild(urlDiv);
+            };
+            
+            urlDiv.appendChild(input);
+            urlDiv.appendChild(saveBtn);
+            link.appendChild(urlDiv);
+            
+            input.focus();
+            
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    saveBtn.click();
+                } else if (e.key === 'Escape') {
+                    link.removeChild(urlDiv);
+                }
+            });
+        }
+
+        // Guardar cambios
+        function saveChanges() {
+            const data = {};
+            
+            // Recoger textos
+            document.querySelectorAll('.editable').forEach(element => {
+                const field = element.dataset.field;
+                if (field) {
+                    data[field] = element.textContent.trim();
+                }
+            });
+
+            // Recoger enlaces sociales
+            data.socialLinks = {};
+            document.querySelectorAll('.editable-link').forEach(link => {
+                const platform = link.dataset.platform;
+                data.socialLinks[platform] = link.href;
+            });
+
+            saveData(data);
+            alert('¡Cambios guardados exitosamente!');
+        }
+
+        // Restaurar datos originales
+        function restoreOriginalData() {
+            const data = originalData;
+            
+            // Restaurar textos
+            Object.keys(data).forEach(key => {
+                if (key !== 'socialLinks') {
+                    const element = document.querySelector(`[data-field="${key}"]`);
+                    if (element) {
+                        element.textContent = data[key];
+                    }
+                }
+            });
+
+            // Restaurar enlaces
+            Object.keys(data.socialLinks).forEach(platform => {
+                const link = document.querySelector(`[data-platform="${platform}"]`);
+                if (link) {
+                    link.href = data.socialLinks[platform];
+                }
+            });
+        }
+
+        // Remover elementos de edición
+        function removeEditingElements() {
+            document.querySelectorAll('.editing').forEach(element => {
+                element.classList.remove('editing');
+                element.removeEventListener('click', makeTextEditable);
+                element.removeEventListener('click', makeLinkEditable);
+            });
+        }
+
+        // Animación suave al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar página con datos guardados
+            initializePage();
+            
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.8s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+
+            // Animación para los enlaces sociales
+            const socialLinks = document.querySelectorAll('.social-link');
+            socialLinks.forEach((link, index) => {
+                link.style.opacity = '0';
+                link.style.transform = 'translateX(-20px)';
+                
+                setTimeout(() => {
+                    link.style.transition = 'all 0.5s ease';
+                    link.style.opacity = '1';
+                    link.style.transform = 'translateX(0)';
+                }, 300 + (index * 100));
+            });
+        });
+    </script>
+</body>
+</html>
